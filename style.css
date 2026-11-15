@@ -1,0 +1,158 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 14px 40px;
+  background: #050505;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app { width: min(100%, 680px); margin: 0 auto; }
+
+h1 {
+  margin: 0 0 18px;
+  color: #b5ec55;
+  font-size: clamp(22px, 4.5vw, 30px);
+  font-weight: 700;
+}
+
+.accordion {
+  width: 300px;
+  max-width: 100%;
+  margin: 20px auto;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+/* Hide checkbox */
+.accordion input {
+  display: none;
+}
+
+/* Accordion item */
+.accordion label {
+  display: block;
+  background: #444;
+  color: #fff;
+  padding: 15px 20px;
+  cursor: pointer;
+  position: relative;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.accordion label:hover {
+  background: #333;
+}
+
+/* Arrow indicator */
+.accordion label::after {
+  content: "▼";
+  position: absolute;
+  right: 20px;
+  transition: transform 0.3s;
+}
+
+/* Rotate arrow when open */
+.accordion input:checked + label::after {
+  transform: rotate(180deg);
+}
+
+/* Accordion content box */
+.accordion .content {
+  max-height: 0;
+  overflow: hidden;
+  background: #f0f0f0;
+  color: #222;
+  padding: 0 20px;
+  transition: max-height 0.5s ease, padding 0.5s ease;
+}
+
+/* Show content on check */
+.accordion input:checked ~ .content {
+  max-height: 300px;
+  padding: 15px 20px;
+}
+
+.accordion .content p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.source-panel {
+  margin: 24px auto 0;
+  border: 2px solid #e77b25;
+  background: #191919;
+}
+
+.source-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #353535;
+  color: #e7a16c;
+  font: 10px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.source-heading button {
+  padding: 6px 9px;
+  border: 1px solid #76502f;
+  border-radius: 5px;
+  color: #ffd7b9;
+  background: #2a201a;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+pre {
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  color: #b8d6ed;
+  font: 11px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: #858585;
+  text-align: center;
+  font-size: 10px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  padding: 8px 13px;
+  border: 1px solid #b5ec55;
+  border-radius: 6px;
+  color: #eaffc5;
+  background: #1b2410;
+  font-size: 11px;
+  transition: .2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 480px) {
+  body { padding: 22px 10px 30px; }
+  .accordion { width: 100%; max-width: 340px; }
+  .source-panel { margin-top: 20px; }
+  pre { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion .content,
+  .accordion label,
+  .accordion label::after { transition-duration: .01ms; }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>CSS Accordion Animation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <h1>CSS Accordion Animation</h1>
+  <section class="accordion" aria-label="Accordion sections">
+    <div>
+      <input type="checkbox" id="acc1">
+      <label for="acc1">Section 1</label>
+      <div class="content">
+        <p>This is the content of section 1. You can add more HTML elements here.</p>
+      </div>
+    </div>
+    <div>
+      <input type="checkbox" id="acc2">
+      <label for="acc2">Section 2</label>
+      <div class="content">
+        <p>This is the content of section 2. Smooth animation with max-height!</p>
+      </div>
+    </div>
+    <div>
+      <input type="checkbox" id="acc3">
+      <label for="acc3">Section 3</label>
+      <div class="content">
+        <p>Section 3 can contain images, links, or any HTML you like.</p>
+      </div>
+    </div>
+  </section>
+  <section class="source-panel">
+    <div class="source-heading"><span>style.css — accordion animation</span><button id="copyCss" type="button">Copy CSS</button></div>
+    <pre><code id="cssSnippet">.accordion {
+  width: 300px;
+  margin: 20px auto;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+/* Hide checkbox */
+.accordion input {
+  display: none;
+}
+
+/* Accordion item */
+.accordion label {
+  display: block;
+  background: #444;
+  color: #fff;
+  padding: 15px 20px;
+  cursor: pointer;
+  position: relative;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+/* Accordion content box */
+.accordion .content {
+  max-height: 0;
+  overflow: hidden;
+  background: #f0f0f0;
+  padding: 0 20px;
+  transition: max-height 0.5s ease, padding 0.5s ease;
+}
+
+/* Show content on check */
+.accordion input:checked ~ .content {
+  max-height: 300px;
+  padding: 15px 20px;
+}</code></pre>
+  </section>
+  <p class="hint">Click each section to expand or collapse it. Multiple sections can stay open.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
